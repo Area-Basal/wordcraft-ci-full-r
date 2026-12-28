@@ -61,5 +61,5 @@ jobs:
       command: |
         cargo test -p wordcraft -p wordcraft-ui-egui --locked
         if [ "$RUNNER_OS" = Windows ]; then
-          cargo test -p wordcraft-engine --lib --locked -- file_access::tests
+          cargo test -p wordcraft -p wordcraft-ui-egui -p wordcraft-engine --lib --locked -- file_access::tests
         fi

@@ -7,7 +7,7 @@ name: Cache prune
 # prunes in ci.yml (craft-common-actions actions/cache-prune).
 on:
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Printing]
     types: [completed]
     branches: [main]
 

@@ -39,9 +39,6 @@ jobs:
   # `cargo xtask ci` there, which already covers fmt, workspace clippy, every test and the wasm build.
   native:
     name: Print
-    permissions:
-      contents: read
-      actions: write
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
     uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
     with:
@@ -61,14 +58,8 @@ jobs:
       # Test binaries without debug info: they link faster and shrink to about a third, and panics
       # keep their file:line.
       dev-strip: true
-      cache-workspace-crates: true
-      cache-replace: true
-      cache-drop-executables: wordcraft wordcraft-ui-egui
       command: |
-        record() { if [ -n "${CRAFT_CACHE_UNITS:-}" ]; then cargo "$@" --no-run --message-format json-render-diagnostics >> "$CRAFT_CACHE_UNITS"; fi; }
-        record test -p wordcraft -p wordcraft-ui-egui --locked
         cargo test -p wordcraft -p wordcraft-ui-egui --locked
-        record test -p wordcraft -p wordcraft-ui-egui -p wordcraft-engine --lib --locked
         cargo test -p wordcraft -p wordcraft-ui-egui -p wordcraft-engine --lib --locked -- file_access::tests
 
   macos-entry:
